@@ -1,0 +1,54 @@
+<div style="display: flex">
+  <div style="display: inline-block; width: 20%">
+    <div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark vh-100" style="width: 280px">
+      <a
+        href="/"
+        class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none"
+      >
+        <svg class="bi pe-none me-2" width="40" height="32" aria-hidden="true">
+          <use xlink:href="#bootstrap"></use>
+        </svg>
+        <span class="fs-4">Real Estate </span>
+      </a>
+      <hr />
+      <ul class="nav nav-pills flex-column mb-auto">
+        <li>
+          <a routerLink="dashboard" routerLinkActive="active" class="nav-link text-white">
+            <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+              <use xlink:href="#speedometer2"></use>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a routerLink="booking" routerLinkActive="active" class="nav-link text-white">
+            <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+              <use xlink:href="#table"></use>
+            </svg>
+            Booking
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="propertytype" routerLinkActive="active" class="nav-link text-white">
+            <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+              <use xlink:href="#people-circle"></use>
+            </svg>
+            Property-type
+          </a>
+        </li>
+        <li>
+          <a routerLink="site" routerLinkActive="active" class="nav-link text-white">
+            <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+              <use xlink:href="#people-circle"></use>
+            </svg>
+            Site
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div style="display: inline-block; width: 80%">
+    <router-outlet />
+  </div>
+</div>

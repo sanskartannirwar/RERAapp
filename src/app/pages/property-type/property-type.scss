@@ -1,0 +1,12 @@
+.container{
+    display: flex;
+    flex-wrap: nowrap;
+   margin-top: 12px;
+}
+
+.table-responsive{
+    margin-right: 12px;
+    overflow-y: scroll;
+    scrollbar-width: auto;
+    max-height: 590px;
+}

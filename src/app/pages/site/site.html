@@ -1,0 +1,321 @@
+<div class="container">
+  <div class="header">
+    <h1>Property Management</h1>
+  </div>
+  @if (isFormView()) {
+    <div class="form-section">
+      <div class="row">
+        <div class="col-6">
+          <h2 class="form-title">Create / Update Property</h2>
+        </div>
+        <div class="col-6 text-end">
+          <button class="btn btn-sm btn-success" (click)="toggleView()">Go to List</button>
+        </div>
+      </div>
+
+      <form class="form-grid">
+        <!-- Row 1 -->
+        <!-- <div class="form-group">
+          <label for="siteId">Site ID</label>
+          <input type="text" id="siteId" placeholder="Enter Site ID" />
+        </div> -->
+
+        <div class="form-group">
+          <label for="siteTitle">Site Title</label>
+          <input
+            type="text"
+            id="siteTitle"
+            #title="ngModel"
+            required
+            minlength="4"
+            name="siteTitle"
+            [(ngModel)]="formobj.siteTitle"
+            placeholder="Enter Site Title"
+          />
+          @if (title.touched) {
+            <div class="text-danger">
+              @if (title.errors?.['required']) {
+                <span> This is required </span>
+              }
+              @if (title.errors?.['minlength']) {
+                <span> Min 5 char required </span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Row 2 -->
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input
+            type="text"
+            id="location"
+            name="location"
+            [(ngModel)]="formobj.location"
+            placeholder="Enter Location"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="propertyTypeId"> Select Property Type </label>
+          <select name="propertyTypeId" [(ngModel)]="formobj.propertyTypeId">
+            @for (item of propertyType$ | async; track $index) {
+              <option [value]="item.propertyTypeId">{{ item.propertyType }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="form-group">
+          <label for="city">City</label>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            [(ngModel)]="formobj.city"
+            placeholder="Enter City"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="pincode">Pincode</label>
+          <input
+            type="text"
+            id="pincode"
+            name="pincode"
+            [(ngModel)]="formobj.pincode"
+            placeholder="Enter Pincode"
+          />
+        </div>
+
+        <!-- Row 4 -->
+        <div class="form-group">
+          <label for="state">State</label>
+          <input
+            type="text"
+            id="state"
+            name="state"
+            [(ngModel)]="formobj.state"
+            placeholder="Enter State"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="totalProperties">Total Properties</label>
+          <input
+            type="number"
+            id="totalProperties"
+            name="totalProperties"
+            [(ngModel)]="formobj.totalProperties"
+            placeholder="Enter Total Properties"
+            min="0"
+          />
+        </div>
+
+        <!-- Dates -->
+        <!-- <div class="form-group date-group">
+          <label for="createdDate">Created Date</label>
+          <input type="date" id="createdDate" />
+        </div> -->
+
+        <!-- <div class="form-group date-group">
+          <label for="lastUpdatedDate">Last Updated Date</label>
+          <input type="date" id="lastUpdatedDate" />
+        </div> -->
+
+        <!-- Buttons -->
+        <div class="button-group">
+          <button type="button" class="btn-secondary">Cancel</button>
+          <button type="button" *ngIf="formobj.siteId == 0" (click)="onSave()" class="btn-primary">
+            Save Property
+          </button>
+          <button
+            type="button"
+            *ngIf="formobj.siteId !== 0"
+            (click)="onUpdate()"
+            class="btn-primary"
+          >
+            Update
+          </button>
+        </div>
+      </form>
+    </div>
+  } @else {
+    <div class="row m-3">
+      <div class="col-6">
+        <h2 class="form-title">Properties List</h2>
+      </div>
+      <div class="col-6 text-end">
+        <button class="btn btn-sm btn-success" (click)="toggleView()">Create New</button>
+      </div>
+
+      <div class="table-section">
+        <table>
+          <thead>
+            <tr>
+              <th class="row-number">#</th>
+              <th>Site Title</th>
+              <th>Location</th>
+              <th>City</th>
+              <th>State</th>
+              <!-- <th>Pincode</th> -->
+              <th>Total Properties</th>
+              <th>Created Date</th>
+              <th class="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngIf="SitesData.length == 0">
+              <tr>
+                <td colspan="7" class="text-center">
+                  <p>No data availabe</p>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-container *ngIf="SitesData.length == 0">
+              <tr *ngFor="let data of SitesData; let sr = index">
+                <td class="row-number">{{ sr + 1 }}</td>
+                <td>{{ data.siteTitle }}</td>
+                <td>{{ data.location }}</td>
+                <td>{{ data.city }}</td>
+                <td>{{ data.state }}</td>
+                <td>{{ data.totalProperties }}</td>
+
+                <td class="actions">
+                  <button class="btn btn-warning btn-sm mx-2" (click)="onEdit(data)">Edit</button>
+                  <button class="btn btn-success btn-sm mx-2" (click)="openModal(data)">
+                    Properties
+                  </button>
+                  <button class="btn btn-danger btn-sm mx-2" (click)="onDelete(data)">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </ng-container>
+
+            <!-- Add more rows as needed -->
+            <!-- <tr>...</tr> -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>
+<div class="modal" #propertyModel>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">Modal Heading</h4>
+        <button
+          type="button"
+          class="btn-close"
+          (click)="closeModal()"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <!-- property-modal.component.html -->
+<!-- <div class="row">
+<div class="col-8">
+
+</div>
+<div class="col-4">
+
+</div>
+</div> -->
+        <div class="modal-overlay" (click)="closeModal()">
+          <div class="modal-content" (click)="$event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="modal-header">
+              <h2>Property Details Management</h2>
+              <button class="close-btn" (click)="closeModal()">×</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+              <h3 class="section-title">Create/Update Property Details</h3>
+
+              <form [formGroup]="propertyForm" (ngSubmit)="onSubmit()">
+                <div class="form-grid">
+                 
+
+                  <!-- Property Number -->
+                  <div class="form-group">
+                    <label for="propertyNumber">Property Number</label>
+                    <input
+                      type="text"
+                      id="propertyNumber"
+                      formControlName="propertyNumber"
+                      placeholder="Enter Property Number"
+                      class="form-control"
+                    />
+                  </div>
+
+                  <!-- Facing -->
+                  <div class="form-group">
+                    <label for="facing">Facing</label>
+                    <input
+                      type="text"
+                      id="facing"
+                      formControlName="facing"
+                      placeholder="Enter Facing (e.g., North, East)"
+                      class="form-control"
+                    />
+                  </div>
+
+                  <!-- Total Area -->
+                  <div class="form-group">
+                    <label for="totalArea">Total Area</label>
+                    <input
+                      type="text"
+                      id="totalArea"
+                      formControlName="totalArea"
+                      placeholder="Enter Total Area (e.g., 1500 sqft)"
+                      class="form-control"
+                    />
+                  </div>
+
+                  <!-- Rate -->
+                  <div class="form-group">
+                    <label for="rate">Rate</label>
+                    <input
+                      type="text"
+                      id="rate"
+                      formControlName="rate"
+                      placeholder="Enter Rate (e.g., 5000 per sqft)"
+                      class="form-control"
+                    />
+                  </div>
+
+                 
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Save</button>
+                  <!-- <button 
+            type="button" 
+            class="btn btn-secondary"
+            (click)="closeModal()"
+          >
+            Cancel
+          </button> -->
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" (click)="closeModal()" data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

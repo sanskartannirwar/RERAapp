@@ -1,0 +1,153 @@
+<div class="container">
+  <h2 class="text-center header-title">Site Properties Management</h2>
+
+  <div class="row mb-5">
+    <div class="col-md-12">
+      <label class="site-select-label">Select Site</label>
+
+      <select class="form-select" [(ngModel)]="siteId" (change)="getProperties($event)">
+        <option selected>Select a Site</option>
+        @for (item of sites$ | async; track $index) {
+          <option [value]="item.siteId">{{ item.siteTitle }}</option>
+        }
+        <!-- 
+        <option value="2">Green Valley Phase 1</option> -->
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="property-card card-available">
+        <div class="property-title">Flat No 1</div>
+
+        <div class="property-info">1500 sqft, East Facing</div>
+
+        <div class="property-info">Rate: ₹5000/sqft</div>
+
+        <button class="btn btn-book">Book</button>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="property-card card-available">
+        <div class="property-title">Flat No 2</div>
+
+        <div class="property-info">1500 sqft, East Facing</div>
+
+        <div class="property-info">Rate: ₹5000/sqft</div>
+        <button class="btn btn-book">Book</button>
+      </div>
+    </div>
+    @for (item of propertyList; track $index) {
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div
+          [className]="
+            checkifPropertyAvailable(item.propertyId) != null
+              ? 'property box sold '
+              : 'proeprrty box available '
+          "
+        >
+          <h5>{{ item.propertyNo }}</h5>
+
+          <p>{{ item.totalArea }} sqft ,{{ item.facing }}</p>
+
+          <div class="property-info">Rate: ₹{{ item.rate }}</div>
+          @if (checkifPropertyAvailable(item.propertyId) != null) {
+            <button class="btn btn-success" (click)="OpenModal(item)">sold</button>
+          } @else {
+            <button class="btn btn-success" (click)="OpenModal(item)">book now</button>
+          }
+          <!-- <button class="btn btn-sold" (click)="OpenModal(item)">book</button> -->
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Modal Heading</h2>
+        <button class="close-btn" (click)="closeModal()" data-bs-dismiss="modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="bookingForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" type="text" formControlName="name" placeholder="Enter name" />
+            </div>
+
+            <div class="form-group">
+              <label for="mobile">Mobile</label>
+              <input
+                id="mobile"
+                type="tel"
+                formControlName="mobile"
+                placeholder="Enter mobile number"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" type="email" formControlName="email" placeholder="Enter email" />
+            </div>
+
+            <div class="form-group full">
+              <label for="address">Address</label>
+              <input
+                id="address"
+                type="text"
+                formControlName="address"
+                placeholder="Enter full address"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="property">Select Property</label>
+              <select id="property">
+                <option value="">Select Flat</option>
+                <option value="flat1">Flat 1</option>
+                <option value="flat2">Flat 2</option>
+                <option value="flat3">Flat 3</option>
+                <option value="flat4">Flat 4</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingDate">Booking Date</label>
+              <div class="date-wrapper">
+                <input id="bookingDate" formControlName="bookingdate" type="date" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingRate">Booking Rate</label>
+              <input
+                id="bookingRate"
+                type="number"
+                formControlName="bookingRate"
+                placeholder="Enter Booking Rate"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="totalAmount">Total Amount</label>
+              <input
+                id="totalAmount"
+                type="number"
+                formControlName="totalAmount"
+                placeholder="Enter Total Amount"
+              />
+            </div>
+          </div>
+        </form>
+        <div class="modal-footer">
+          <button class="btn btn-close">Close</button>
+          <button class="btn btn-save" (click)="doBooking()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

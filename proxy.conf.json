@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://projectapi.gerasim.in",
+    "changeOrigin": true,
+    "secure": true
+  }
+}
